@@ -1,0 +1,530 @@
+ <!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LUMIÈRE | Extraordinary Gastronomy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#414944",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#f3f0f0",
+                    "on-tertiary-fixed": "#261900",
+                    "surface-dim": "#dcd9d9",
+                    "surface-variant": "#e4e2e1",
+                    "primary-fixed-dim": "#a1d1b8",
+                    "tertiary": "#3e2b00",
+                    "background": "#fcf9f8",
+                    "primary": "#023625",
+                    "on-background": "#1b1c1c",
+                    "primary-fixed": "#bceed3",
+                    "inverse-surface": "#303030",
+                    "on-tertiary-container": "#daab4a",
+                    "on-secondary-fixed-variant": "#484741",
+                    "outline-variant": "#c0c9c2",
+                    "surface-tint": "#3a6753",
+                    "on-secondary-fixed": "#1c1c17",
+                    "surface-container-high": "#eae7e7",
+                    "on-primary-container": "#8dbda4",
+                    "on-primary-fixed-variant": "#214f3c",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#66645e",
+                    "tertiary-container": "#5a4000",
+                    "surface-container": "#f0eded",
+                    "surface": "#fcf9f8",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#002114",
+                    "inverse-primary": "#a1d1b8",
+                    "tertiary-fixed": "#ffdea4",
+                    "primary-container": "#1f4d3a",
+                    "secondary-fixed": "#e6e2da",
+                    "tertiary-fixed-dim": "#f0bf5c",
+                    "outline": "#717973",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#5d4200",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f6f3f2",
+                    "on-surface": "#1b1c1c",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface-bright": "#fcf9f8",
+                    "secondary-container": "#e6e2da",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#605e58",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#c9c6bf"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "lg": "48px",
+                    "xs": "4px",
+                    "xl": "80px",
+                    "gutter": "24px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Playfair Display"],
+                    "label-caps": ["Inter"],
+                    "headline-md": ["Playfair Display"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .menu-leader {
+            border-bottom: 1px dotted #717973;
+            flex-grow: 1;
+            margin: 0 12px 6px 12px;
+        }
+        .masonry-item:nth-child(even) {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 glass-nav shadow-sm transition-all duration-300">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md text-primary tracking-tighter">LUMIÈRE</div>
+<div class="hidden md:flex items-center space-x-lg">
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1 transition-colors duration-300" href="#hero">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#menu">Menu</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#about">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#gallery">Gallery</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#reservations">Reservations</a>
+</div>
+<a class="bg-primary text-on-primary px-md py-sm rounded-lg font-label-caps text-label-caps hover:bg-transparent hover:text-primary border border-primary transition-all duration-300" href="#reservations">
+                Book a Table
+            </a>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden" id="hero">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center scale-105 transform" data-alt="A professional bartender dressed in a leather apron pours a crystalline, golden-hued cocktail from a burnished copper shaker into a faceted glass rimmed with gold. The background is a moody, high-end bar atmosphere with glowing amber lights reflecting off shelves of premium spirits. The scene is shot with warm, cinematic lighting that highlights the precision of the pour and the luxury of the setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAVcf_YTH2zsKxscf8qx1SSjgadG69P8lBbEyo9AIz4Y8SYJDU7MZkn6xRl2C1KIXmQN8wbVGCCL2NqOaNU4TbtAdpF5_5wvuXlYk5o1ob1cqPJh9O5QtqatLNLH_uIA4cYhEGpJaCwPIYlROaiaHLH0ScsbMiJLLzcbSYbK8Go-dM1KdLJpe0E3WwPZvpyo8xHluzW-2PRBkFXHW40vPINZHiJonPOosNvelhNHsiES8Tlv6sh69fNYg9VarEmAcgniK_TRJDti_M')"></div>
+<div class="absolute inset-0 bg-black/40"></div>
+</div>
+<div class="relative z-10 text-center px-gutter max-w-4xl reveal active">
+<p class="font-label-caps text-label-caps text-primary-fixed mb-md uppercase tracking-[0.3em]">Excellence Reimagined</p>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-lg leading-tight">
+                Experience <br/><span class="italic font-normal">Extraordinary</span> Dining
+            </h1>
+<div class="flex flex-col md:flex-row items-center justify-center gap-md">
+<a class="bg-primary text-on-primary px-xl py-md rounded-lg font-label-caps text-label-caps hover:bg-transparent hover:border-on-tertiary-container hover:text-on-tertiary-container border border-primary transition-all duration-300 w-full md:w-auto" href="#reservations">
+                    Reserve a Table
+                </a>
+<a class="border border-white text-white px-xl py-md rounded-lg font-label-caps text-label-caps hover:bg-white hover:text-primary transition-all duration-300 w-full md:w-auto" href="#menu">
+                    View Menu
+                </a>
+</div>
+</div>
+<div class="absolute bottom-base left-1/2 -translate-x-1/2 animate-bounce text-white/60">
+<span class="material-symbols-outlined text-[32px]">keyboard_arrow_down</span>
+</div>
+</section>
+<!-- Featured Dishes -->
+<section class="py-xl bg-surface reveal">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-xl">
+<h2 class="font-headline-md text-headline-md text-primary mb-base">Seasonal Highlights</h2>
+<div class="w-12 h-px bg-on-tertiary-container mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Dish 1 -->
+<div class="group bg-white rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500">
+<div class="h-80 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A masterfully plated dish featuring succulent slices of medium-rare duck breast topped with micro-greens and real gold leaf. The duck sits atop a vibrant green pea purée and earthy mushrooms on a dark, textured plate. The lighting is focused and soft, emphasizing the rich textures and premium presentation of a Michelin-starred menu item." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjcKANPU3O1A5cJMtnFQrj24Hkk1YTB13hd4qCtE3jgKJsd3HydF__-NNhVHvSh4lnBy6A1xhIzjy2cT0BYw5VrCYkkhlLC5XhIsTUz7HSpmAJacsf-HmNM4kE8hBerc8xRiTLc6i1rHPAWRuoBDIV4PgrsIR7dxQqyC2qogFulNXmt_8CRnNtzLaWvA3shSNCZ0VQTOjPI09kNQ-8EzBA4SRggmmKNYNlAHF5S5lr-0rHCcoa6GK-ga9-LHjk7RxlVgJh1obbg8o"/>
+</div>
+<div class="p-md text-center">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs">Truffle-Infused Duck</h3>
+<p class="text-on-surface-variant mb-md">Smoked breast, wild fungi purée, and 24k gold leaf finish.</p>
+<span class="text-on-tertiary-container font-headline-sm">$48</span>
+</div>
+</div>
+<!-- Dish 2 -->
+<div class="group bg-white rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 md:translate-y-base">
+<div class="h-80 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A delicate chocolate ganache sphere resting on a crunchy hazelnut base, adorned with intricate spun-sugar lattice and fine gold flakes. Fresh raspberries and edible flower petals are artistically scattered around a dark chocolate swirl on a white porcelain plate with gold rim details. The background is a blurred, high-end restaurant interior with warm bokeh lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDllIAkRR8ljKpG37GJKb9ch9a6BBG69jYnxyz25tJieZlc0MwvHTDNSqgVhAK0cpmXV0LkHFzbmTV-EzaubLFl1lV4HodVNC0RbJjh9qdKhN3ds4hhZmgjYFuoOLSnq0A8a0cPbepoJP4RzVjL7LZvnJU99HyElC68j5xpfvgYiLDM1wr3cirToO0A-hO0XRIGO5zLttbfbVumC1XsdkwsmxUqDoooRoYuIetxBGtR2KRmxPQ3zBkV4U41GAWMDevqgpWSX2ZeXBc"/>
+</div>
+<div class="p-md text-center">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs">Gold Leaf Ganache</h3>
+<p class="text-on-surface-variant mb-md">70% Valrhona chocolate, hazelnut praline, spun sugar cage.</p>
+<span class="text-on-tertiary-container font-headline-sm">$22</span>
+</div>
+</div>
+<!-- Dish 3 -->
+<div class="group bg-white rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500">
+<div class="h-80 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Thinly sliced Wagyu beef carpaccio drizzled with aged balsamic glaze and topped with shaved parmesan and truffle oil. The dish is presented on a minimalist stone plate, lit by soft side lighting that highlights the marbling of the meat and the delicate micro-herbs used for garnish. The overall aesthetic is one of quiet luxury and culinary precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr7VobHmmQeDKODUcpbc3qtM-1fC7facufZ2sTyPMK3IPEk4HtrE21WDv1tjrpFygyLZ3abBaFDPSpMtTXqLUVrL0USj8EEN26rAGnhFKEDY_QWXTdR5ooYrOzoGQox6r0FviU_S8Upt0iTvZ85AlALOZ9gvvHrZSDgr8gtGl_MwCO5EMEi6ckweyr8myS-NdkAkQxFXIiaex2dO3fAww3XmeCfmrLtJBW612N4_DC3IIL4pUxFPDvwWJyOn714QO70DcqL6oW2YQ"/>
+</div>
+<div class="p-md text-center">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs">Wagyu Carpaccio</h3>
+<p class="text-on-surface-variant mb-md">A5 Grade, caper berries, truffle oil, and aged parmesan crisp.</p>
+<span class="text-on-tertiary-container font-headline-sm">$56</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-xl reveal" id="about">
+<div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+<div class="relative">
+<div class="rounded-xl overflow-hidden shadow-xl">
+<img class="w-full h-[600px] object-cover" data-alt="The elegant main dining room of Lumière restaurant during the golden hour. Plush forest green velvet booths line the walls, accented by dark wood tables and gold-finished chairs. A grand green marble fireplace is the focal point, with soft warm light from modern globe chandeliers creating an atmosphere of sophisticated intimacy and hushed luxury. The space feels curated, airy, and exceptionally high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI3MBdaBhE-kAefvw6YtLV2NL8Cw73zBbW3wtaIhnNp4NgQVaQQ2vNINKyrhzfKv1Gj_pS8BRxgw93hOmCFDkxkWv_YfG-RfrD1ZbsS5d6dYEzNGTpc4q9XUx5aLxk_tR1oD3WkWzaIjc7FS0_Kb3CRYv1fYFOslk2jdcUDOJB8_4zOrUjC9xmPXEs_XeG1Pa0d-OPFrrFz-B4WviLygoq1ckAv_nSkuuBu2kKt8dW9J0_x4KY8nMBlTStYaQLUjw4mUtGvx5iAR4"/>
+</div>
+<div class="absolute -bottom-lg -right-lg hidden md:block bg-primary text-on-primary p-lg rounded-xl max-w-xs shadow-2xl">
+<p class="font-display-lg italic text-[48px] leading-none mb-xs">25</p>
+<p class="font-label-caps text-label-caps uppercase tracking-widest">Years of Culinary Heritage</p>
+</div>
+</div>
+<div class="lg:pl-xl">
+<p class="font-label-caps text-label-caps text-on-tertiary-container mb-md uppercase tracking-widest">The Lumière Story</p>
+<h2 class="font-headline-md text-[42px] leading-tight text-primary mb-lg">Where Heritage Meets <span class="italic">Modernity</span></h2>
+<div class="space-y-md text-on-surface-variant text-body-lg">
+<p>Founded on the principles of precision and sensory excellence, Lumière has become a sanctuary for those who appreciate the finer details of gastronomy. Our journey began in the heart of the city, driven by a passion for locally sourced ingredients and time-honored techniques.</p>
+<p>Every plate served is a testament to our commitment to craftsmanship. We believe that dining should be an immersive art form—a quiet symphony of flavors, textures, and atmospheres that stay with you long after the final course.</p>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant/30 flex items-center gap-md">
+<div class="w-16 h-16 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a distinguished executive chef with a serene expression, wearing a crisp white chef's coat with subtle gold embroidery. The lighting is soft and professional, capturing a sense of authority and artistic passion. The background is a slightly out-of-focus, high-tech professional kitchen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-GCck5UWpNS4STOS5Y6uiY067e0d1KcRtjeRVD9Vc63n6D1d-Aum_0CYRjyOH_C7N-Nas7i22O_ephVw5TdswS_mPBA48FwIePDGy86kammf28IHx4yl0mQopiZx6PB2bKZA6OMrS2uFjEUwl3juRZgxJ8oAVcBFBmWoiYWSQh0U7xALXyBRQtE9mMx9JL6sWvoX9tmUeHYSkanoU1RaauBQvHJxTBqlehRYYUTChDfEOO_9lr-LWl5h8wcFjQtiFpS0S9QVKdT0"/>
+</div>
+<div>
+<p class="font-headline-sm text-primary">Julian Vane</p>
+<p class="text-on-surface-variant text-sm">Executive Chef &amp; Founder</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Section -->
+<section class="py-xl bg-surface-container-low reveal" id="menu">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-xl">
+<h2 class="font-headline-md text-headline-md text-primary mb-base">Our Tasting Menu</h2>
+<p class="text-on-surface-variant font-body-md max-w-xl mx-auto">Curated daily to feature the freshest seasonal offerings from our local partners.</p>
+</div>
+<!-- Tabs -->
+<div class="flex justify-center flex-wrap gap-md mb-xl">
+<button class="menu-tab-btn active font-label-caps text-label-caps border-b-2 border-primary text-primary pb-base px-md transition-all" onclick="switchTab('starters')">Starters</button>
+<button class="menu-tab-btn font-label-caps text-label-caps text-on-surface-variant hover:text-primary pb-base px-md transition-all" onclick="switchTab('mains')">Mains</button>
+<button class="menu-tab-btn font-label-caps text-label-caps text-on-surface-variant hover:text-primary pb-base px-md transition-all" onclick="switchTab('desserts')">Desserts</button>
+<button class="menu-tab-btn font-label-caps text-label-caps text-on-surface-variant hover:text-primary pb-base px-md transition-all" onclick="switchTab('drinks')">Drinks</button>
+</div>
+<!-- Menu Content -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-xl gap-y-lg transition-opacity duration-500" id="menu-content">
+<!-- Starters (Initial View) -->
+<div class="flex flex-col">
+<div class="flex items-end mb-xs">
+<span class="font-headline-sm text-primary">Oyster Rockefeller</span>
+<span class="menu-leader"></span>
+<span class="font-headline-sm text-on-tertiary-container">$28</span>
+</div>
+<p class="text-on-surface-variant text-sm italic">Wild-caught oysters, spinach, Pernod, and herb breadcrumbs.</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-end mb-xs">
+<span class="font-headline-sm text-primary">Lobster Bisque</span>
+<span class="menu-leader"></span>
+<span class="font-headline-sm text-on-tertiary-container">$24</span>
+</div>
+<p class="text-on-surface-variant text-sm italic">Cognac cream, tarragon oil, and butter-poached chunks.</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-end mb-xs">
+<span class="font-headline-sm text-primary">Burrata &amp; Heirloom</span>
+<span class="menu-leader"></span>
+<span class="font-headline-sm text-on-tertiary-container">$22</span>
+</div>
+<p class="text-on-surface-variant text-sm italic">Creamy center, basil emulsion, and balsamic pearls.</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-end mb-xs">
+<span class="font-headline-sm text-primary">Beef Tartare</span>
+<span class="menu-leader"></span>
+<span class="font-headline-sm text-on-tertiary-container">$30</span>
+</div>
+<p class="text-on-surface-variant text-sm italic">Quail egg yolk, cornichons, and toasted brioche.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Reviews Section -->
+<section class="py-xl reveal overflow-hidden">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-xl">
+<h2 class="font-headline-md text-headline-md text-primary">Voices of Lumière</h2>
+</div>
+<div class="flex flex-nowrap md:grid md:grid-cols-3 gap-lg overflow-x-auto pb-lg snap-x">
+<div class="min-w-[300px] bg-white p-lg rounded-[24px] shadow-sm snap-center border border-outline-variant/20">
+<div class="flex text-on-tertiary-container mb-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface-variant italic mb-lg">"An unparalleled dining experience. The attention to detail in the plating is surpassed only by the depth of flavor. A true masterpiece."</p>
+<div class="font-label-caps text-label-caps text-primary">— Elena Richardson</div>
+</div>
+<div class="min-w-[300px] bg-white p-lg rounded-[24px] shadow-sm snap-center border border-outline-variant/20">
+<div class="flex text-on-tertiary-container mb-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface-variant italic mb-lg">"Lumière manages to feel both incredibly grand and deeply intimate. The duck breast was the single best thing I've eaten this year."</p>
+<div class="font-label-caps text-label-caps text-primary">— Marcus Thorne</div>
+</div>
+<div class="min-w-[300px] bg-white p-lg rounded-[24px] shadow-sm snap-center border border-outline-variant/20">
+<div class="flex text-on-tertiary-container mb-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface-variant italic mb-lg">"From the moment you walk in, you know you're in for something special. The service is invisible yet omnipresent. Exceptional."</p>
+<div class="font-label-caps text-label-caps text-primary">— Sarah Jenkins</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-xl reveal" id="gallery">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-xl">
+<h2 class="font-headline-md text-headline-md text-primary mb-base">The Visual Journey</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<div class="masonry-item rounded-xl overflow-hidden shadow-lg h-64 md:h-80">
+<img class="w-full h-full object-cover" data-alt="Close-up of a beautifully plated duck dish with microgreens and gold flakes. The vibrant green sauce swirls around the perfectly seared meat in a minimalist gourmet presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBas9nOEoclnDtFWf1gu03d0d3g-7YrQ1Rf12hBSzM85Zw9hV_4vx2uv1_l_LdTJnOjkvRn3-aXBGgv2-9aehFiAXp0rkhozf5Bj_cTLHhBvloSvcI4-6o-FXyRh6aEwo01vgpXNOwT0iBYXt3jJidpmeFuZy5x9mx5g4OeuxmpvRvnYBCQ3ejZZEurKS2C47Q4gq6pqCJJa0uJMNa3RRWlJOSEOQgiaRL5wfpcT6CGf9QA_YwXpFbWlTkhVHB8LbMRfFYLGZ9hKlA"/>
+</div>
+<div class="masonry-item rounded-xl overflow-hidden shadow-lg h-80 md:h-[450px]">
+<img class="w-full h-full object-cover" data-alt="A luxurious restaurant interior featuring a marble fireplace, soft candle lighting, and deep green velvet seating. The atmosphere is warm, rich, and inviting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmtllYIP4rROm8eqSPDlWOnLvSJRvhpduuSAkcbx0yPUGMF71rImXfHX-57a7nXrFuFONDJMSF7xswKTqYGjnH5nQzYyEygPdfoig59TC1hVhg2kSeBz3LTHiHS5cOmaMVX86cygoSVeBq6fet6PacltAbqkgveRlvTzUdbuFaPaKhpJg5i-xwnREEBAtgkQoDdpHsepLuvOXoKajOP2qB70rjUcYVhLeJGJxHe87bdpmdQQREkE2mIhd5D27Uco13y_UQtuScL6k"/>
+</div>
+<div class="masonry-item rounded-xl overflow-hidden shadow-lg h-64 md:h-80">
+<img class="w-full h-full object-cover" data-alt="A gourmet chocolate dessert sphere with spun sugar lattice and gold leaf accents on a white porcelain plate. Artistic raspberry garnishes complete the fine dining aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKrfk7yl1H7sjasP9JaAPzTBSHQgr-G0h4JNvf8xX4Avn1PaAnNpoCrPfOJmBkDQVDbEjFrqe_8pvRpKXuflxvoUgmrHAidbha7KmQJl1ZkeEjpWtX_5jaO3ocSRKUP9T3o1XeqL01nqobK8hJPcOdRXIyj_U-K3Rzq7sykRniXliRIfh8IKLF5dHj-2_FvzZ2LhM5vNfNyKY2hN4Bb9r1e1bBbEfGfJWbtSS0gqK1lmJ1qFZwikeia7Y7iQFwmnZmH05Do-EpHL4"/>
+</div>
+<div class="masonry-item rounded-xl overflow-hidden shadow-lg h-80 md:h-[400px]">
+<img class="w-full h-full object-cover" data-alt="An action shot of a bartender pouring a bright amber cocktail with citrus garnish in a dimly lit upscale bar environment. High-speed photography captures the liquid droplets." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjJZcIkKJD2bQeooyINRChTEP1LYjqAS5IVNr4Y3W8CmWrmjnLwGzBC1LZTXtbjaFbLEQS-pN8Fz61anjNqORwOuVCTu_jGLWmAT7XcgjoS2WlPDN9reFcTvaTK1UTYqRys04Nu_Mbsk0rMT35asAwK1hyfUQY8uOxvkZ-fr0rCKvKhE5IyeMkkoP-nl9z7c_UoRqC0NW3tYeerV-vJ8jjHDyoZCsGdaEBn-4WG-GopCTcg8WnVZlDUgKXT9yVU_nse6WV3yZMVP4"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Reservation Section -->
+<section class="py-xl bg-primary text-on-primary reveal" id="reservations">
+<div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+<div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-[56px] mb-md">Reserve Your Experience</h2>
+<p class="text-primary-fixed font-body-lg mb-lg max-w-lg opacity-80">Due to our intimate seating, we recommend booking at least two weeks in advance for weekend dining. For parties larger than six, please contact us directly.</p>
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-tertiary-container">call</span>
+<span class="font-body-md">+1 (555) 890-2100</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-tertiary-container">location_on</span>
+<span class="font-body-md">124 Gastronomy Way, Metro City</span>
+</div>
+</div>
+</div>
+<div class="bg-white/10 backdrop-blur-md p-lg rounded-[24px] border border-white/20 shadow-2xl">
+<form class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="md:col-span-2">
+<label class="block font-label-caps text-label-caps text-white mb-xs">Full Name</label>
+<input class="w-full bg-white/5 border border-white/20 rounded-lg p-md text-white focus:border-on-tertiary-container focus:ring-0 transition-all" placeholder="Enter your name" type="text"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-white mb-xs">Date</label>
+<input class="w-full bg-white/5 border border-white/20 rounded-lg p-md text-white focus:border-on-tertiary-container focus:ring-0 transition-all" type="date"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-white mb-xs">Guests</label>
+<select class="w-full bg-white/5 border border-white/20 rounded-lg p-md text-white focus:border-on-tertiary-container focus:ring-0 transition-all">
+<option class="text-primary">2 People</option>
+<option class="text-primary">3 People</option>
+<option class="text-primary">4 People</option>
+<option class="text-primary">5-6 People</option>
+</select>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-caps text-label-caps text-white mb-xs">Special Requests</label>
+<textarea class="w-full bg-white/5 border border-white/20 rounded-lg p-md text-white focus:border-on-tertiary-container focus:ring-0 transition-all" placeholder="Allergies, anniversaries, or preferences..." rows="3"></textarea>
+</div>
+<button class="md:col-span-2 bg-on-tertiary-container text-primary font-label-caps text-label-caps py-md rounded-lg hover:bg-white transition-all duration-300 uppercase tracking-widest" type="submit">Confirm Booking</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-high w-full rounded-t-lg">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg px-gutter py-xl max-w-container-max mx-auto">
+<div>
+<div class="font-headline-sm text-headline-sm text-primary mb-md">LUMIÈRE</div>
+<p class="text-on-surface-variant font-body-md max-w-xs mb-md">Redefining the boundaries of culinary art through precision, passion, and unparalleled atmosphere.</p>
+<div class="flex gap-md">
+<a class="text-primary hover:opacity-70 transition-opacity" href="#">Instagram</a>
+<a class="text-primary hover:opacity-70 transition-opacity" href="#">Facebook</a>
+<a class="text-primary hover:opacity-70 transition-opacity" href="#">Newsletter</a>
+</div>
+</div>
+<div class="space-y-sm">
+<p class="font-label-caps text-label-caps text-primary uppercase mb-md">Navigation</p>
+<a class="block text-on-surface-variant hover:text-primary transition-colors" href="#hero">Home</a>
+<a class="block text-on-surface-variant hover:text-primary transition-colors" href="#menu">Seasonal Menu</a>
+<a class="block text-on-surface-variant hover:text-primary transition-colors" href="#about">Our Story</a>
+<a class="block text-on-surface-variant hover:text-primary transition-colors" href="#gallery">The Gallery</a>
+</div>
+<div class="space-y-sm">
+<p class="font-label-caps text-label-caps text-primary uppercase mb-md">Legal</p>
+<a class="block text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="block text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="block text-on-surface-variant hover:text-primary transition-colors" href="#">Accessibility</a>
+<p class="text-on-surface-variant mt-lg opacity-60">© 2024 Lumière Gastronomy. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<!-- Mobile Navigation Shell (Bottom Bar) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full glass-nav z-50 flex justify-around items-center py-sm shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center text-primary" href="#hero">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="#menu">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="text-[10px] font-label-caps">Menu</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="#reservations">
+<span class="material-symbols-outlined">event_seat</span>
+<span class="text-[10px] font-label-caps">Book</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="#gallery">
+<span class="material-symbols-outlined">photo_library</span>
+<span class="text-[10px] font-label-caps">Gallery</span>
+</a>
+</div>
+<script>
+        // Reveal animation on scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+
+        // Menu Tab Switching
+        const menuData = {
+            starters: [
+                { name: "Oyster Rockefeller", price: "$28", desc: "Wild-caught oysters, spinach, Pernod, and herb breadcrumbs." },
+                { name: "Lobster Bisque", price: "$24", desc: "Cognac cream, tarragon oil, and butter-poached chunks." },
+                { name: "Burrata & Heirloom", price: "$22", desc: "Creamy center, basil emulsion, and balsamic pearls." },
+                { name: "Beef Tartare", price: "$30", desc: "Quail egg yolk, cornichons, and toasted brioche." }
+            ],
+            mains: [
+                { name: "Truffle-Infused Duck", price: "$48", desc: "Smoked breast, wild fungi purée, and 24k gold leaf finish." },
+                { name: "Wagyu Ribeye", price: "$95", desc: "Grade A5, smoked marrow butter, and hasselback potato." },
+                { name: "Chilean Sea Bass", price: "$52", desc: "Miso-glazed, baby bok choy, and ginger dashi." },
+                { name: "Risotto Milanese", price: "$38", desc: "Saffron-infused Carnaroli rice, gold flakes, and osso buco." }
+            ],
+            desserts: [
+                { name: "Gold Leaf Ganache", price: "$22", desc: "70% Valrhona chocolate, hazelnut praline, spun sugar cage." },
+                { name: "Matcha Soufflé", price: "$18", desc: "Ceremonial grade matcha, white chocolate core." },
+                { name: "Champagne Gelée", price: "$16", desc: "Wild strawberries, elderflower foam." },
+                { name: "Cheese Selection", price: "$26", desc: "Curated artisanal European cheeses, honeycomb." }
+            ],
+            drinks: [
+                { name: "The Lumière Martini", price: "$18", desc: "Gold-washed vodka, vermouth, and lemon twist." },
+                { name: "Smoked Old Fashioned", price: "$20", desc: "Single barrel bourbon, hickory smoke, walnut bitters." },
+                { name: "Sommelier Selection", price: "$24", desc: "Inquire about our rotating glass-pour treasures." },
+                { name: "Velvet Espresso", price: "$16", desc: "Cold brew concentrate, vanilla bean, cocoa dust." }
+            ]
+        };
+
+        function switchTab(type) {
+            const container = document.getElementById('menu-content');
+            const btns = document.querySelectorAll('.menu-tab-btn');
+            
+            // UI Update
+            btns.forEach(btn => {
+                btn.classList.remove('active', 'border-primary', 'text-primary');
+                btn.classList.add('text-on-surface-variant');
+                if (btn.innerText.toLowerCase() === type) {
+                    btn.classList.add('active', 'border-primary', 'text-primary');
+                    btn.classList.remove('text-on-surface-variant');
+                }
+            });
+
+            // Content Update with fade
+            container.style.opacity = '0';
+            setTimeout(() => {
+                container.innerHTML = menuData[type].map(item => `
+                    <div class="flex flex-col">
+                        <div class="flex items-end mb-xs">
+                            <span class="font-headline-sm text-primary">${item.name}</span>
+                            <span class="menu-leader"></span>
+                            <span class="font-headline-sm text-on-tertiary-container">${item.price}</span>
+                        </div>
+                        <p class="text-on-surface-variant text-sm italic">${item.desc}</p>
+                    </div>
+                `).join('');
+                container.style.opacity = '1';
+            }, 300);
+        }
+
+        // Initialize reveal on load
+        reveal();
+    </script>
+</body></html>
